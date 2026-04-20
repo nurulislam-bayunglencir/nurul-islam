@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pondok Pesantren Nurul Islam — Rumah Ilmu, Iman, dan Akhlak</title>
+<link rel="icon" type="image/jpeg" href="logo-yanuris.jpg">
+<link rel="apple-touch-icon" href="logo-yanuris.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root {
+    --cream: #FBF6EC;
+    --cream-deep: #F4EAD5;
+    --ink: #1F2D23;
+    --ink-soft: #3D4F42;
+    --emerald: #2F5D43;
+    --emerald-deep: #1E4030;
+    --emerald-light: #8FB09C;
+    --gold: #C9A25E;
+    --gold-soft: #E4C98A;
+    --clay: #B8704C;
+    --paper: #FFFDF8;
+  }
+
+  * { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  .font-display { font-family: 'Fraunces', serif; font-optical-sizing: auto; }
+  .font-arab { font-family: 'Amiri', serif; }
+
+  /* Tekstur kertas lembut pada background */
+  .paper-texture {
+    background-image:
+      radial-gradient(circle at 20% 20%, rgba(201, 162, 94, 0.06) 0%, transparent 40%),
+      radial-gradient(circle at 80% 60%, rgba(47, 93, 67, 0.05) 0%, transparent 40%),
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.12 0 0 0 0 0.18 0 0 0 0 0.14 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Ornamen garis */
+  .ornament-line {
+    background-image: linear-gradient(to right, transparent, var(--gold) 20%, var(--gold) 80%, transparent);
+    height: 1px;
+  }
+
+  /* Kartu hangat */
+  .warm-card {
+    background: var(--paper);
+    border: 1px solid rgba(201, 162, 94, 0.2);
+    box-shadow: 0 2px 0 rgba(47, 93, 67, 0.04), 0 20px 40px -20px rgba(47, 93, 67, 0.15);
+    transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .warm-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 2px 0 rgba(47, 93, 67, 0.04), 0 30px 60px -20px rgba(47, 93, 67, 0.25);
+  }
+
+  /* Tombol */
+  .btn-primary {
+    background: var(--emerald);
+    color: var(--cream);
+    padding: 14px 28px;
+    border-radius: 999px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s;
+    box-shadow: 0 4px 0 var(--emerald-deep);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 var(--emerald-deep);
+  }
+  .btn-primary:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 var(--emerald-deep);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--emerald);
+    padding: 14px 28px;
+    border-radius: 999px;
+    font-weight: 600;
+    border: 1.5px solid var(--emerald);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s;
+  }
+  .btn-secondary:hover {
+    background: var(--emerald);
+    color: var(--cream);
+  }
+
+  /* Navigation */
+  .nav-link {
+    position: relative;
+    padding: 8px 0;
+    font-weight: 500;
+    color: var(--ink-soft);
+    transition: color 0.3s;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 50%;
+    width: 0; height: 2px;
+    background: var(--gold);
+    transition: all 0.3s;
+    transform: translateX(-50%);
+  }
+  .nav-link:hover { color: var(--emerald); }
+  .nav-link:hover::after { width: 100%; }
+
+  /* Hero */
+  .hero-bg {
+    background:
+      radial-gradient(ellipse at top left, rgba(143, 176, 156, 0.35), transparent 50%),
+      radial-gradient(ellipse at bottom right, rgba(228, 201, 138, 0.3), transparent 50%),
+      var(--cream);
+  }
+
+  /* Ornamen arabesque sederhana via SVG inline */
+  .ornament-dot {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  /* Animasi */
+  @keyframes float-soft {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-12px) rotate(2deg); }
+  }
+  .float-soft { animation: float-soft 6s ease-in-out infinite; }
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { animation: fade-up 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+  @keyframes draw-line {
+    from { stroke-dashoffset: 1000; }
+    to { stroke-dashoffset: 0; }
+  }
+
+  /* Label section */
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--emerald);
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 15px;
+    letter-spacing: 0.02em;
+  }
+  .section-label::before {
+    content: '';
+    width: 32px; height: 1px;
+    background: var(--gold);
+  }
+
+  /* Heading style */
+  .heading-display {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    color: var(--ink);
+  }
+  .heading-display em {
+    font-style: italic;
+    color: var(--emerald);
+    font-weight: 400;
+  }
+
+  /* Pattern bakcground untuk hero */
+  .hero-pattern {
+    position: absolute;
+    inset: 0;
+    opacity: 0.08;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%232F5D43' stroke-width='1'%3E%3Cpath d='M40 0 L80 40 L40 80 L0 40 Z'/%3E%3Ccircle cx='40' cy='40' r='15'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  /* Gambar dengan frame */
+  .photo-frame {
+    position: relative;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .photo-frame::after {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgba(251, 246, 236, 0.4);
+    border-radius: 2px;
+    pointer-events: none;
+  }
+
+  /* Ornamen sudut */
+  .corner-ornament {
+    position: absolute;
+    width: 40px; height: 40px;
+    border: 1px solid var(--gold);
+  }
+  .corner-tl { top: 12px; left: 12px; border-right: none; border-bottom: none; }
+  .corner-tr { top: 12px; right: 12px; border-left: none; border-bottom: none; }
+  .corner-bl { bottom: 12px; left: 12px; border-right: none; border-top: none; }
+  .corner-br { bottom: 12px; right: 12px; border-left: none; border-top: none; }
+
+  /* Marquee sederhana untuk nilai-nilai */
+  @keyframes scroll-x {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .marquee-track {
+    animation: scroll-x 40s linear infinite;
+    display: flex;
+    width: max-content;
+  }
+
+  /* Timeline */
+  .timeline-dot {
+    width: 16px; height: 16px;
+    background: var(--cream);
+    border: 2px solid var(--emerald);
+    border-radius: 50%;
+    position: relative;
+    z-index: 2;
+  }
+  .timeline-dot::after {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    background: var(--gold);
+    border-radius: 50%;
+  }
+
+  /* Form */
+  .form-input {
+    background: var(--paper);
+    border: 1px solid rgba(47, 93, 67, 0.2);
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--ink);
+    transition: all 0.3s;
+    width: 100%;
+  }
+  .form-input:focus {
+    outline: none;
+    border-color: var(--emerald);
+    box-shadow: 0 0 0 4px rgba(47, 93, 67, 0.1);
+  }
+  .form-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    margin-bottom: 8px;
+    letter-spacing: 0.02em;
+  }
+
+  /* Halaman tersembunyi */
+  .page { display: none; }
+  .page.active { display: block; animation: fade-up 0.5s ease-out; }
+
+  /* Accordion */
+  .acc-item { border-bottom: 1px solid rgba(47, 93, 67, 0.15); }
+  .acc-btn { width: 100%; text-align: left; padding: 24px 0; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+  .acc-content { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+  .acc-item.open .acc-content { max-height: 500px; padding-bottom: 24px; }
+  .acc-item.open .acc-icon { transform: rotate(45deg); }
+  .acc-icon { transition: transform 0.3s; font-size: 20px; color: var(--emerald); }
+
+  /* Mobile menu */
+  .mobile-menu { display: none; }
+  .mobile-menu.open { display: flex; }
+
+  @media (max-width: 768px) {
+    .desktop-nav { display: none; }
+    .heading-display { font-size: clamp(2.5rem, 10vw, 4rem) !important; }
+  }
+</style>
+</head>
+<body class="paper-texture">
+
+<!-- NAVIGATION -->
+<header class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-[rgba(251,246,236,0.85)] border-b border-[rgba(201,162,94,0.2)]">
+  <nav class="max-w-7xl mx-auto px-6 lg:px-10 py-4 flex items-center justify-between">
+    <a href="#" onclick="showPage('home')" class="flex items-center gap-3">
+      <img src="logo-yanuris.jpg" alt="Logo Yayasan Nurul Islam Bayung Lencir (YANURIS)" class="w-12 h-12 object-contain rounded-lg" style="background: transparent;">
+      <div class="leading-tight">
+        <div class="font-display text-[17px] font-semibold" style="color: var(--emerald-deep);">Nurul Islam</div>
+        <div class="text-[11px] tracking-wider uppercase" style="color: var(--ink-soft);">Pondok Pesantren</div>
+      </div>
+    </a>
+
+    <div class="desktop-nav flex items-center gap-8">
+      <a class="nav-link cursor-pointer" onclick="showPage('home')">Beranda</a>
+      <a class="nav-link cursor-pointer" onclick="showPage('profil')">Profil</a>
+      <a class="nav-link cursor-pointer" onclick="showPage('program')">Program</a>
+      <a class="nav-link cursor-pointer" onclick="showPage('fasilitas')">Fasilitas</a>
+      <a class="nav-link cursor-pointer" onclick="showPage('berita')">Berita</a>
+      <a class="nav-link cursor-pointer" onclick="showPage('kontak')">Kontak</a>
+    </div>
+
+    <a onclick="showPage('pendaftaran')" class="btn-primary cursor-pointer !py-3 !px-5 text-sm desktop-nav">
+      Daftar Santri
+      <span>→</span>
+    </a>
+
+    <button id="menuBtn" class="md:hidden w-10 h-10 flex flex-col justify-center items-center gap-1.5" onclick="document.getElementById('mobileMenu').classList.toggle('open')">
+      <span class="w-6 h-0.5 bg-[color:var(--ink)]"></span>
+      <span class="w-6 h-0.5 bg-[color:var(--ink)]"></span>
+      <span class="w-4 h-0.5 bg-[color:var(--ink)]"></span>
+    </button>
+  </nav>
+
+  <div id="mobileMenu" class="mobile-menu flex-col gap-1 px-6 py-4 border-t border-[rgba(201,162,94,0.2)]">
+    <a class="py-2 cursor-pointer" onclick="showPage('home'); document.getElementById('mobileMenu').classList.remove('open');">Beranda</a>
+    <a class="py-2 cursor-pointer" onclick="showPage('profil'); document.getElementById('mobileMenu').classList.remove('open');">Profil & Sejarah</a>
+    <a class="py-2 cursor-pointer" onclick="showPage('program'); document.getElementById('mobileMenu').classList.remove('open');">Program Pendidikan</a>
+    <a class="py-2 cursor-pointer" onclick="showPage('fasilitas'); document.getElementById('mobileMenu').classList.remove('open');">Fasilitas</a>
+    <a class="py-2 cursor-pointer" onclick="showPage('berita'); document.getElementById('mobileMenu').classList.remove('open');">Berita & Kegiatan</a>
+    <a class="py-2 cursor-pointer" onclick="showPage('kontak'); document.getElementById('mobileMenu').classList.remove('open');">Kontak</a>
+    <a onclick="showPage('pendaftaran'); document.getElementById('mobileMenu').classList.remove('open');" class="btn-primary cursor-pointer mt-3 justify-center">Daftar Santri Baru →</a>
+  </div>
+</header>
+
+<!-- =============== BERANDA =============== -->
+<main id="home" class="page active">
+
+  <!-- HERO -->
+  <section class="hero-bg relative min-h-screen pt-32 pb-20 overflow-hidden">
+    <div class="hero-pattern"></div>
+
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 relative">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+
+        <div class="lg:col-span-7 fade-up" style="animation-delay: 0.1s;">
+          <div class="section-label mb-6">Assalamu'alaikum, Selamat Datang</div>
+
+          <h1 class="heading-display text-6xl md:text-7xl lg:text-[96px] mb-8">
+            Rumah bagi <em>ilmu</em>,<br>
+            iman, dan <em>akhlak</em><br>
+            yang mulia.
+          </h1>
+
+          <p class="text-lg md:text-xl max-w-2xl mb-10 leading-relaxed" style="color: var(--ink-soft);">
+            Pondok Pesantren <span class="font-display italic" style="color: var(--emerald);">Nurul Islam</span> hadir sebagai keluarga besar
+            tempat putra-putri Anda tumbuh menjadi insan yang cerdas, berakhlak,
+            dan mencintai Al-Qur'an — dengan kehangatan layaknya rumah sendiri.
+          </p>
+
+          <div class="flex flex-wrap gap-4 mb-16">
+            <a onclick="showPage('pendaftaran')" class="btn-primary cursor-pointer">
+              Daftar Santri Baru
+              <span>→</span>
+            </a>
+            <a onclick="showPage('profil')" class="btn-secondary cursor-pointer">
+              Kenali Kami
+            </a>
+          </div>
+
+          <!-- Stats kecil -->
+          <div class="grid grid-cols-3 gap-8 max-w-xl pt-10 border-t" style="border-color: rgba(201, 162, 94, 0.3);">
+            <div>
+              <div class="font-display text-4xl md:text-5xl" style="color: var(--emerald);">Sejak<br><span style="font-size: 0.8em;">2001</span></div>
+              <div class="text-sm mt-1" style="color: var(--ink-soft);">Mengabdi untuk Umat</div>
+            </div>
+            <div>
+              <div class="font-display text-4xl md:text-5xl" style="color: var(--emerald);">4<span style="color: var(--gold);"> Jenjang</span></div>
+              <div class="text-sm mt-1" style="color: var(--ink-soft);">RA · MI · MTs · MA</div>
+            </div>
+            <div>
+              <div class="font-display text-4xl md:text-5xl" style="color: var(--emerald);">Salafiah<span style="color: var(--gold);"> +</span></div>
+              <div class="text-sm mt-1" style="color: var(--ink-soft);">Formal Terpadu</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolom gambar/ilustrasi -->
+        <div class="lg:col-span-5 relative fade-up" style="animation-delay: 0.3s;">
+          <div class="relative">
+            <!-- Frame utama dengan logo YANURIS -->
+            <div class="photo-frame float-soft aspect-[4/5] rounded-lg relative overflow-hidden" style="background: radial-gradient(circle at center, var(--emerald-light) 0%, var(--emerald) 40%, var(--emerald-deep) 100%);">
+
+              <!-- Pattern ornamen di background -->
+              <svg viewBox="0 0 400 500" class="absolute inset-0 w-full h-full opacity-20">
+                <defs>
+                  <pattern id="islamicPattern" width="60" height="60" patternUnits="userSpaceOnUse">
+                    <path d="M30 0 L60 30 L30 60 L0 30 Z" fill="none" stroke="#E4C98A" stroke-width="0.8"/>
+                    <circle cx="30" cy="30" r="8" fill="none" stroke="#E4C98A" stroke-width="0.6"/>
+                  </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#islamicPattern)"/>
+              </svg>
+
+              <!-- Cahaya lembut di atas -->
+              <div class="absolute inset-0" style="background: radial-gradient(ellipse at 50% 20%, rgba(228, 201, 138, 0.3), transparent 60%);"></div>
+
+              <!-- Logo di tengah -->
+              <div class="absolute inset-0 flex flex-col items-center justify-center p-10">
+                <div class="relative">
+                  <!-- Lingkaran cahaya di belakang logo -->
+                  <div class="absolute inset-0 rounded-full blur-2xl" style="background: radial-gradient(circle, rgba(228, 201, 138, 0.5), transparent 70%); transform: scale(1.3);"></div>
+                  <img src="logo-yanuris.jpg" alt="Logo Yayasan Nurul Islam Bayung Lencir" class="relative w-56 md:w-64 h-auto drop-shadow-2xl">
+                </div>
+
+                <!-- Teks Arab di bawah logo -->
+                <div class="mt-8 text-center">
+                  <div class="font-arab text-3xl md:text-4xl mb-2" style="color: var(--gold-soft);">نور الإسلام</div>
+                  <div class="text-xs tracking-[0.3em] uppercase" style="color: var(--cream); opacity: 0.8;">Bayung Lencir</div>
+                </div>
+              </div>
+
+              <!-- Ornamen sudut -->
+              <div class="corner-ornament corner-tl" style="border-color: var(--gold-soft);"></div>
+              <div class="corner-ornament corner-tr" style="border-color: var(--gold-soft);"></div>
+              <div class="corner-ornament corner-bl" style="border-color: var(--gold-soft);"></div>
+              <div class="corner-ornament corner-br" style="border-color: var(--gold-soft);"></div>
+            </div>
+
+            <!-- Badge mengambang -->
+            <div class="absolute -left-6 bottom-12 warm-card rounded-2xl p-5 max-w-[220px]" style="animation: float-soft 7s ease-in-out infinite 1s;">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-full flex items-center justify-center text-2xl" style="background: var(--cream-deep);">🕌</div>
+                <div>
+                  <div class="font-semibold text-sm" style="color: var(--emerald-deep);">Terakreditasi</div>
+                  <div class="text-xs" style="color: var(--ink-soft);">RA · MI · MTs · MA</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="absolute -right-4 top-16 warm-card rounded-2xl p-4 max-w-[200px]" style="animation: float-soft 5s ease-in-out infinite 0.5s;">
+              <div class="font-arab text-2xl mb-1" style="color: var(--emerald);">طلب العلم</div>
+              <div class="text-xs" style="color: var(--ink-soft);">Menuntut ilmu adalah kewajiban setiap Muslim</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ornamen line bawah hero -->
+    <div class="absolute bottom-0 left-0 right-0 h-8 overflow-hidden">
+      <div class="flex gap-3 justify-center items-center">
+        <span class="ornament-dot"></span>
+        <div class="h-px w-20" style="background: var(--gold);"></div>
+        <span class="ornament-dot"></span>
+        <div class="h-px w-40" style="background: var(--gold);"></div>
+        <span class="ornament-dot"></span>
+        <div class="h-px w-20" style="background: var(--gold);"></div>
+        <span class="ornament-dot"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE NILAI -->
+  <section class="py-8 overflow-hidden border-y" style="background: var(--emerald-deep); border-color: var(--gold);">
+    <div class="marquee-track">
+      <div class="flex items-center gap-12 px-6 font-display italic text-2xl md:text-3xl" style="color: var(--cream);">
+        <span>Iman</span><span style="color: var(--gold);">❋</span>
+        <span>Ilmu</span><span style="color: var(--gold);">❋</span>
+        <span>Akhlak</span><span style="color: var(--gold);">❋</span>
+        <span>Amal</span><span style="color: var(--gold);">❋</span>
+        <span>Ukhuwah</span><span style="color: var(--gold);">❋</span>
+        <span>Keluarga</span><span style="color: var(--gold);">❋</span>
+      </div>
+      <div class="flex items-center gap-12 px-6 font-display italic text-2xl md:text-3xl" style="color: var(--cream);">
+        <span>Iman</span><span style="color: var(--gold);">❋</span>
+        <span>Ilmu</span><span style="color: var(--gold);">❋</span>
+        <span>Akhlak</span><span style="color: var(--gold);">❋</span>
+        <span>Amal</span><span style="color: var(--gold);">❋</span>
+        <span>Ukhuwah</span><span style="color: var(--gold);">❋</span>
+        <span>Keluarga</span><span style="color: var(--gold);">❋</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- TENTANG SINGKAT -->
+  <section class="py-24 md:py-32">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div>
+          <div class="section-label mb-6">Tentang Kami</div>
+          <h2 class="heading-display text-5xl md:text-6xl mb-8">
+            Sebuah <em>rumah</em><br>
+            yang mendidik dengan<br>
+            <em>cinta</em> dan ilmu.
+          </h2>
+          <p class="text-lg leading-relaxed mb-6" style="color: var(--ink-soft);">
+            Didirikan oleh <span class="font-display italic" style="color: var(--emerald);">Kiai Dimyati Mahmudin</span> pada tahun 2001
+            di atas tanah wakaf, pesantren kami lahir dari kepedulian terhadap kebutuhan
+            pendidikan agama di masyarakat Bayung Lencir, Musi Banyuasin.
+          </p>
+          <p class="text-lg leading-relaxed mb-8" style="color: var(--ink-soft);">
+            Sejak awal, kami berkomitmen menghadirkan pendidikan yang memadukan
+            ilmu pengetahuan dengan pembinaan akhlak — dari RA hingga MA, dipadu
+            dengan sistem salafiah kitab kuning dan tahfiz Al-Qur'an.
+          </p>
+          <a onclick="showPage('profil')" class="btn-secondary cursor-pointer">
+            Baca Kisah Lengkap
+            <span>→</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-2 gap-5">
+          <div class="warm-card rounded-2xl p-7">
+            <div class="w-14 h-14 rounded-xl flex items-center justify-center mb-5 text-2xl" style="background: var(--cream-deep);">🎓</div>
+            <h3 class="font-display text-xl mb-2 font-semibold">Pendidikan Formal</h3>
+            <p class="text-sm leading-relaxed" style="color: var(--ink-soft);">RA, MI, MTs, dan MA terakreditasi — jenjang lengkap dari usia dini hingga menengah atas.</p>
+          </div>
+          <div class="warm-card rounded-2xl p-7 mt-8">
+            <div class="w-14 h-14 rounded-xl flex items-center justify-center mb-5 text-2xl" style="background: var(--cream-deep);">📖</div>
+            <h3 class="font-display text-xl mb-2 font-semibold">Tahfiz Al-Qur'an</h3>
+            <p class="text-sm leading-relaxed" style="color: var(--ink-soft);">Program hafalan Al-Qur'an dengan bimbingan asatidz yang sabar dan telaten.</p>
+          </div>
+          <div class="warm-card rounded-2xl p-7">
+            <div class="w-14 h-14 rounded-xl flex items-center justify-center mb-5 text-2xl" style="background: var(--cream-deep);">📚</div>
+            <h3 class="font-display text-xl mb-2 font-semibold">Sistem Salafiah</h3>
+            <p class="text-sm leading-relaxed" style="color: var(--ink-soft);">Kajian kitab kuning klasik yang merawat tradisi keilmuan pesantren.</p>
+          </div>
+          <div class="warm-card rounded-2xl p-7 mt-8">
+            <div class="w-14 h-14 rounded-xl flex items-center justify-center mb-5 text-2xl" style="background: var(--cream-deep);">🤝</div>
+            <h3 class="font-display text-xl mb-2 font-semibold">Kuliah S1 PAI</h3>
+            <p class="text-sm leading-relaxed" style="color: var(--ink-soft);">Kerja sama program S1 Pendidikan Agama Islam untuk alumni yang ingin melanjutkan.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAMBUTAN PENGASUH -->
+  <section class="py-24 relative" style="background: var(--cream-deep);">
+    <div class="max-w-5xl mx-auto px-6 lg:px-10 text-center">
+      <div class="section-label justify-center mb-6" style="justify-content: center;">Salam Hangat dari Pengasuh</div>
+      <div class="font-arab text-5xl md:text-6xl mb-8" style="color: var(--emerald);">
+        السَّلَامُ عَلَيْكُمْ
+      </div>
+      <blockquote class="heading-display text-3xl md:text-4xl leading-tight mb-10">
+        "Pesantren ini lahir dari <em>kepedulian</em> — untuk menjawab kebutuhan
+        pendidikan agama di tengah masyarakat. Kami hadir untuk <em>mengiringi</em>
+        setiap langkah santri menuju ilmu dan akhlak yang mulia."
+      </blockquote>
+      <div class="flex items-center justify-center gap-4">
+        <div class="w-16 h-16 rounded-full flex items-center justify-center" style="background: var(--emerald); color: var(--cream);">
+          <span class="font-display text-2xl">KD</span>
+        </div>
+        <div class="text-left">
+          <div class="font-semibold" style="color: var(--emerald-deep);">Kiai Dimyati Mahmudin</div>
+          <div class="text-sm" style="color: var(--ink-soft);">Pendiri & Pengasuh Pondok Pesantren Nurul Islam</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAWAH -->
+  <section class="py-24 md:py-32">
+    <div class="max-w-4xl mx-auto px-6 lg:px-10 text-center">
+      <div class="section-label justify-center mb-6" style="justify-content: center;">Bergabunglah</div>
+      <h2 class="heading-display text-5xl md:text-6xl mb-6">
+        Titipkan <em>amanah</em> terbaik Anda<br>
+        di rumah kami.
+      </h2>
+      <p class="text-lg mb-10 max-w-2xl mx-auto" style="color: var(--ink-soft);">
+        Pendaftaran santri baru tahun ajaran 2026/2027 telah dibuka. Mari berkenalan lebih dekat.
+      </p>
+      <div class="flex flex-wrap gap-4 justify-center">
+        <a onclick="showPage('pendaftaran')" class="btn-primary cursor-pointer">Daftar Sekarang <span>→</span></a>
+        <a onclick="showPage('kontak')" class="btn-secondary cursor-pointer">Hubungi Kami</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- =============== PROFIL & SEJARAH =============== -->
+<main id="profil" class="page">
+  <section class="pt-36 pb-16 hero-bg">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="section-label mb-6">Profil & Sejarah</div>
+      <h1 class="heading-display text-5xl md:text-7xl mb-6">
+        Lahir dari <em>kepedulian</em>,<br>
+        tumbuh dengan <em>amanah</em>.
+      </h1>
+      <p class="text-xl max-w-3xl" style="color: var(--ink-soft);">
+        Dari sepetak tanah wakaf di Bayung Lencir, perjalanan Pondok Pesantren Nurul Islam dimulai —
+        menjawab kebutuhan pendidikan agama masyarakat sejak tahun 2001.
+      </p>
+    </div>
+  </section>
+
+  <!-- Narasi Sejarah Panjang -->
+  <section class="py-20">
+    <div class="max-w-4xl mx-auto px-6 lg:px-10">
+      <div class="section-label mb-6">Kisah Kami</div>
+      <h2 class="heading-display text-4xl md:text-5xl mb-10">
+        Awal mula di <em>Bayung Lencir</em>.
+      </h2>
+
+      <div class="space-y-6 text-lg leading-relaxed" style="color: var(--ink-soft);">
+        <p>
+          Pondok Pesantren Nurul Islam didirikan oleh <strong style="color: var(--emerald-deep);">Kiai Dimyati Mahmudin</strong>
+          pada tahun <strong style="color: var(--emerald-deep);">2001</strong> di atas tanah wakaf, sebagai bentuk
+          kepedulian terhadap kebutuhan pendidikan agama di masyarakat Bayung Lencir.
+        </p>
+        <p>
+          Pada masa itu, akses terhadap pendidikan berbasis keislaman masih terbatas —
+          baik dari segi tenaga pengajar maupun sarana pembelajaran. Kondisi sosial masyarakat
+          yang menghadapi berbagai tantangan juga menjadi latar belakang kuat berdirinya pesantren ini.
+        </p>
+
+        <div class="my-12 pl-8 border-l-4" style="border-color: var(--gold);">
+          <div class="font-display text-2xl md:text-3xl italic" style="color: var(--emerald-deep);">
+            "Sejak awal, kami berkomitmen menghadirkan pendidikan yang mengintegrasikan
+            ilmu pengetahuan dan pembinaan akhlak."
+          </div>
+        </div>
+
+        <p>
+          Kepercayaan masyarakat terus meningkat dari tahun ke tahun, ditandai dengan bertambahnya
+          jumlah santri yang datang dari berbagai penjuru. Berlokasi di Kecamatan Bayung Lencir,
+          Kabupaten Musi Banyuasin, pesantren ini kini telah berkembang dengan berbagai jenjang pendidikan formal:
+          <strong style="color: var(--emerald-deep);">RA, MI, MTs, dan MA</strong> yang telah terakreditasi.
+        </p>
+        <p>
+          Tidak berhenti di pendidikan menengah, pesantren juga turut berperan dalam pengembangan
+          pendidikan tinggi melalui kerja sama program <strong style="color: var(--emerald-deep);">S1 Pendidikan Agama Islam</strong>.
+          Dalam bidang pendidikan nonformal, Nurul Islam menyelenggarakan sistem salafiah melalui
+          kajian kitab kuning serta program tahfiz Al-Qur'an.
+        </p>
+        <p>
+          Dengan perpaduan sistem pendidikan tersebut, kami terus berupaya mencetak generasi yang
+          <em class="font-display" style="color: var(--emerald);">berilmu, berakhlak mulia, dan siap menghadapi tantangan zaman</em>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visi Misi -->
+  <section class="py-20">
+    <div class="max-w-6xl mx-auto px-6 lg:px-10 grid md:grid-cols-2 gap-10">
+      <div class="warm-card rounded-3xl p-10">
+        <div class="font-arab text-4xl mb-4" style="color: var(--gold);">رؤية</div>
+        <h3 class="font-display text-3xl font-semibold mb-5" style="color: var(--emerald-deep);">Visi</h3>
+        <p class="text-lg leading-relaxed" style="color: var(--ink-soft);">
+          Menjadi lembaga pendidikan Islam terpercaya yang melahirkan generasi
+          <em class="font-display" style="color: var(--emerald);">Qur'ani, berakhlak mulia, dan siap menghadapi tantangan zaman</em>
+          dengan tetap berpegang pada tradisi keilmuan pesantren.
+        </p>
+      </div>
+      <div class="warm-card rounded-3xl p-10">
+        <div class="font-arab text-4xl mb-4" style="color: var(--gold);">رسالة</div>
+        <h3 class="font-display text-3xl font-semibold mb-5" style="color: var(--emerald-deep);">Misi</h3>
+        <ul class="space-y-3" style="color: var(--ink-soft);">
+          <li class="flex gap-3"><span style="color: var(--gold);">✦</span> Menyelenggarakan pendidikan agama yang mendalam dan seimbang.</li>
+          <li class="flex gap-3"><span style="color: var(--gold);">✦</span> Membina akhlak mulia melalui keteladanan dan pembiasaan.</li>
+          <li class="flex gap-3"><span style="color: var(--gold);">✦</span> Mengembangkan potensi santri secara intelektual, spiritual, dan sosial.</li>
+          <li class="flex gap-3"><span style="color: var(--gold);">✦</span> Menciptakan lingkungan belajar yang hangat seperti keluarga.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline Sejarah -->
+  <section class="py-20" style="background: var(--cream-deep);">
+    <div class="max-w-4xl mx-auto px-6 lg:px-10">
+      <div class="text-center mb-16">
+        <div class="section-label mb-6" style="justify-content: center;">Perjalanan Kami</div>
+        <h2 class="heading-display text-5xl md:text-6xl">Tonggak <em>penting</em><br>dari masa ke masa.</h2>
+      </div>
+
+      <div class="relative">
+        <!-- Garis tengah -->
+        <div class="absolute left-4 md:left-1/2 top-0 bottom-0 w-px" style="background: var(--gold);"></div>
+
+        <div class="space-y-12">
+          <div class="relative pl-14 md:pl-0 md:grid md:grid-cols-2 md:gap-12">
+            <div class="md:text-right md:pr-8">
+              <div class="font-display text-4xl font-semibold" style="color: var(--emerald);">2001</div>
+              <h3 class="font-semibold text-xl mt-2 mb-2">Berdirinya Pesantren</h3>
+              <p style="color: var(--ink-soft);">Kiai Dimyati Mahmudin mendirikan Pondok Pesantren Nurul Islam di atas tanah wakaf di Bayung Lencir, Musi Banyuasin.</p>
+            </div>
+            <div class="timeline-dot absolute left-3 md:left-1/2 md:-ml-2 top-2"></div>
+          </div>
+
+          <div class="relative pl-14 md:pl-0 md:grid md:grid-cols-2 md:gap-12">
+            <div class="md:col-start-2 md:pl-8">
+              <div class="font-display text-4xl font-semibold" style="color: var(--emerald);">Masa Awal</div>
+              <h3 class="font-semibold text-xl mt-2 mb-2">Sistem Salafiah</h3>
+              <p style="color: var(--ink-soft);">Memulai dengan kajian kitab kuning sebagai fondasi keilmuan pesantren, mengajarkan ilmu agama klasik kepada santri generasi pertama.</p>
+            </div>
+            <div class="timeline-dot absolute left-3 md:left-1/2 md:-ml-2 top-2"></div>
+          </div>
+
+          <div class="relative pl-14 md:pl-0 md:grid md:grid-cols-2 md:gap-12">
+            <div class="md:text-right md:pr-8">
+              <div class="font-display text-4xl font-semibold" style="color: var(--emerald);">Berkembang</div>
+              <h3 class="font-semibold text-xl mt-2 mb-2">Pendidikan Formal Dibuka</h3>
+              <p style="color: var(--ink-soft);">Seiring tumbuhnya kepercayaan masyarakat, pesantren membuka jenjang pendidikan formal RA, MI, MTs, dan MA secara bertahap.</p>
+            </div>
+            <div class="timeline-dot absolute left-3 md:left-1/2 md:-ml-2 top-2"></div>
+          </div>
+
+          <div class="relative pl-14 md:pl-0 md:grid md:grid-cols-2 md:gap-12">
+            <div class="md:col-start-2 md:pl-8">
+              <div class="font-display text-4xl font-semibold" style="color: var(--emerald);">Akreditasi</div>
+              <h3 class="font-semibold text-xl mt-2 mb-2">Mutu yang Diakui</h3>
+              <p style="color: var(--ink-soft);">Seluruh jenjang pendidikan formal pesantren meraih akreditasi, menjadi bukti komitmen pada kualitas pembelajaran.</p>
+            </div>
+            <div class="timeline-dot absolute left-3 md:left-1/2 md:-ml-2 top-2"></div>
+          </div>
+
+          <div class="relative pl-14 md:pl-0 md:grid md:grid-cols-2 md:gap-12">
+            <div class="md:text-right md:pr-8">
+              <div class="font-display text-4xl font-semibold" style="color: var(--emerald);">Saat Ini</div>
+              <h3 class="font-semibold text-xl mt-2 mb-2">Kerja Sama S1 PAI</h3>
+              <p style="color: var(--ink-soft);">Memperluas jangkauan ke pendidikan tinggi melalui kerja sama program S1 Pendidikan Agama Islam, melengkapi perjalanan belajar santri hingga perguruan tinggi.</p>
+            </div>
+            <div class="timeline-dot absolute left-3 md:left-1/2 md:-ml-2 top-2"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Nilai-nilai -->
+  <section class="py-24">
+    <div class="max-w-6xl mx-auto px-6 lg:px-10">
+      <div class="text-center mb-16">
+        <div class="section-label mb-6" style="justify-content: center;">Nilai yang Kami Rawat</div>
+        <h2 class="heading-display text-5xl md:text-6xl">Lima <em>cahaya</em> yang<br>memandu langkah kami.</h2>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="warm-card rounded-2xl p-8">
+          <div class="font-display text-5xl mb-4" style="color: var(--gold);">01</div>
+          <h3 class="font-display text-2xl font-semibold mb-3">Ikhlas</h3>
+          <p style="color: var(--ink-soft);">Segala amal dan pengajaran ditujukan semata-mata karena Allah SWT.</p>
+        </div>
+        <div class="warm-card rounded-2xl p-8">
+          <div class="font-display text-5xl mb-4" style="color: var(--gold);">02</div>
+          <h3 class="font-display text-2xl font-semibold mb-3">Sederhana</h3>
+          <p style="color: var(--ink-soft);">Hidup bersahaja sebagai wujud syukur dan pendidikan jiwa.</p>
+        </div>
+        <div class="warm-card rounded-2xl p-8">
+          <div class="font-display text-5xl mb-4" style="color: var(--gold);">03</div>
+          <h3 class="font-display text-2xl font-semibold mb-3">Mandiri</h3>
+          <p style="color: var(--ink-soft);">Mendidik santri mampu berdiri di atas kaki sendiri.</p>
+        </div>
+        <div class="warm-card rounded-2xl p-8">
+          <div class="font-display text-5xl mb-4" style="color: var(--gold);">04</div>
+          <h3 class="font-display text-2xl font-semibold mb-3">Ukhuwah</h3>
+          <p style="color: var(--ink-soft);">Persaudaraan Islam yang erat lintas suku dan latar belakang.</p>
+        </div>
+        <div class="warm-card rounded-2xl p-8">
+          <div class="font-display text-5xl mb-4" style="color: var(--gold);">05</div>
+          <h3 class="font-display text-2xl font-semibold mb-3">Bebas</h3>
+          <p style="color: var(--ink-soft);">Berpikir luas, berwawasan terbuka, tetap berpegang teguh pada prinsip.</p>
+        </div>
+        <div class="rounded-2xl p-8 flex items-center justify-center text-center" style="background: var(--emerald); color: var(--cream);">
+          <div>
+            <div class="font-arab text-3xl mb-2" style="color: var(--gold-soft);">المعهد كالبيت</div>
+            <p class="italic font-display">"Pondok adalah rumah, santri adalah keluarga."</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- =============== PROGRAM =============== -->
+<main id="program" class="page">
+  <section class="pt-36 pb-16 hero-bg">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="section-label mb-6">Program Pendidikan</div>
+      <h1 class="heading-display text-5xl md:text-7xl mb-6">
+        Dari <em>usia dini</em><br>
+        hingga <em>perguruan tinggi</em>.
+      </h1>
+      <p class="text-xl max-w-3xl" style="color: var(--ink-soft);">
+        Kami memadukan pendidikan formal yang terakreditasi dengan tradisi salafiah pesantren —
+        agar santri kuat dalam ilmu agama, ilmu umum, dan akhlak.
+      </p>
+    </div>
+  </section>
+
+  <!-- Pendidikan Formal -->
+  <section class="py-20">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="mb-12">
+        <div class="section-label mb-4">Pendidikan Formal</div>
+        <h2 class="heading-display text-4xl md:text-5xl">Empat jenjang <em>terakreditasi</em>.</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="warm-card rounded-2xl p-8">
+          <div class="w-16 h-16 rounded-xl flex items-center justify-center mb-5 text-3xl" style="background: var(--cream-deep);">🌱</div>
+          <div class="font-display text-3xl font-semibold mb-1" style="color: var(--emerald);">RA</div>
+          <div class="text-xs tracking-widest uppercase mb-4" style="color: var(--gold);">Raudhatul Athfal</div>
+          <p class="text-sm leading-relaxed" style="color: var(--ink-soft);">
+            Pendidikan anak usia dini berbasis Islam. Mengenalkan huruf hijaiyah, doa harian,
+            dan akhlak sederhana lewat bermain dan bernyanyi.
+          </p>
+        </div>
+
+        <div class="warm-card rounded-2xl p-8">
+          <div class="w-16 h-16 rounded-xl flex items-center justify-center mb-5 text-3xl" style="background: var(--cream-deep);">📘</div>
+          <div class="font-display text-3xl font-semibold mb-1" style="color: var(--emerald);">MI</div>
+          <div class="text-xs tracking-widest uppercase mb-4" style="color: var(--gold);">Madrasah Ibtidaiyah</div>
+          <p class="text-sm leading-relaxed" style="color: var(--ink-soft);">
+            Setingkat SD, kurikulum umum + pelajaran keislaman. Membangun fondasi membaca
+            Al-Qur'an, ibadah, dan dasar-dasar keilmuan agama.
+          </p>
+        </div>
+
+        <div class="warm-card rounded-2xl p-8">
+          <div class="w-16 h-16 rounded-xl flex items-center justify-center mb-5 text-3xl" style="background: var(--cream-deep);">📗</div>
+          <div class="font-display text-3xl font-semibold mb-1" style="color: var(--emerald);">MTs</div>
+          <div class="text-xs tracking-widest uppercase mb-4" style="color: var(--gold);">Madrasah Tsanawiyah</div>
+          <p class="text-sm leading-relaxed" style="color: var(--ink-soft);">
+            Setingkat SMP. Memperdalam bahasa Arab, fiqh, dan ilmu-ilmu keislaman,
+            seiring penguatan mata pelajaran umum sesuai kurikulum nasional.
+          </p>
+        </div>
+
+        <div class="warm-card rounded-2xl p-8">
+          <div class="w-16 h-16 rounded-xl flex items-center justify-center mb-5 text-3xl" style="background: var(--cream-deep);">📙</div>
+          <div class="font-display text-3xl font-semibold mb-1" style="color: var(--emerald);">MA</div>
+          <div class="text-xs tracking-widest uppercase mb-4" style="color: var(--gold);">Madrasah Aliyah</div>
+          <p class="text-sm leading-relaxed" style="color: var(--ink-soft);">
+            Setingkat SMA. Mempersiapkan santri menuju perguruan tinggi dengan
+            penguasaan ilmu agama yang lebih dalam dan ilmu umum yang solid.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pendidikan Nonformal Salafiah -->
+  <section class="py-20" style="background: var(--cream-deep);">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="mb-12">
+        <div class="section-label mb-4">Pendidikan Nonformal</div>
+        <h2 class="heading-display text-4xl md:text-5xl">Tradisi <em>salafiah</em> yang kami rawat.</h2>
+      </div>
+
+      <div class="space-y-8">
+
+        <div class="warm-card rounded-3xl p-10 md:p-14 grid md:grid-cols-3 gap-10 items-start">
+          <div class="md:col-span-1">
+            <div class="font-display text-6xl font-semibold" style="color: var(--emerald);">01</div>
+            <div class="font-arab text-3xl mt-4" style="color: var(--gold);">الكتب التراثية</div>
+          </div>
+          <div class="md:col-span-2">
+            <h3 class="font-display text-3xl md:text-4xl font-semibold mb-4">Kajian Kitab Kuning</h3>
+            <p class="text-lg leading-relaxed mb-6" style="color: var(--ink-soft);">
+              Mempelajari khazanah keilmuan Islam klasik langsung dari sumber aslinya:
+              fiqh, tauhid, nahwu-sharaf, tafsir, hadits, hingga tasawuf. Sistem salafiah
+              ini menjadi ciri khas sekaligus ruh dari pesantren kami.
+            </p>
+            <div class="grid grid-cols-2 gap-4 text-sm">
+              <div class="flex items-start gap-2"><span style="color: var(--gold);">✦</span> Fiqh & Ushul Fiqh</div>
+              <div class="flex items-start gap-2"><span style="color: var(--gold);">✦</span> Nahwu & Sharaf</div>
+              <div class="flex items-start gap-2"><span style="color: var(--gold);">✦</span> Tafsir & Hadits</div>
+              <div class="flex items-start gap-2"><span style="color: var(--gold);">✦</span> Tasawuf & Akhlak</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="warm-card rounded-3xl p-10 md:p-14 grid md:grid-cols-3 gap-10 items-start">
+          <div class="md:col-span-1">
+            <div class="font-display text-6xl font-semibold" style="color: var(--emerald);">02</div>
+            <div class="font-arab text-3xl mt-4" style="color: var(--gold);">تحفيظ القرآن</div>
+          </div>
+          <div class="md:col-span-2">
+            <h3 class="font-display text-3xl md:text-4xl font-semibold mb-4">Tahfiz Al-Qur'an</h3>
+            <p class="text-lg leading-relaxed mb-6" style="color: var(--ink-soft);">
+              Program hafalan Al-Qur'an dengan bimbingan asatidz yang telaten dan sabar.
+              Santri menghafal dalam suasana yang tenang dan penuh keberkahan, dengan
+              muraja'ah rutin agar hafalan tetap terjaga.
+            </p>
+            <div class="grid grid-cols-2 gap-4 text-sm">
+              <div class="flex items-start gap-2"><span style="color: var(--gold);">✦</span> Setoran hafalan harian</div>
+              <div class="flex items-start gap-2"><span style="color: var(--gold);">✦</span> Muraja'ah rutin</div>
+              <div class="flex items-start gap-2"><span style="color: var(--gold);">✦</span> Pembinaan tajwid</div>
+              <div class="flex items-start gap-2"><span style="color: var(--gold);">✦</span> Suasana kondusif</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Pendidikan Tinggi -->
+  <section class="py-20">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="mb-12">
+        <div class="section-label mb-4">Pendidikan Tinggi</div>
+        <h2 class="heading-display text-4xl md:text-5xl">Melanjutkan perjalanan <em>ilmu</em>.</h2>
+      </div>
+
+      <div class="warm-card rounded-3xl p-10 md:p-14 grid md:grid-cols-3 gap-10 items-center">
+        <div class="md:col-span-1 text-center md:text-left">
+          <div class="w-24 h-24 rounded-full mx-auto md:mx-0 flex items-center justify-center text-4xl mb-4" style="background: var(--emerald); color: var(--cream);">🎓</div>
+          <div class="font-display text-2xl font-semibold" style="color: var(--emerald-deep);">S1 PAI</div>
+          <div class="text-xs tracking-widest uppercase mt-1" style="color: var(--gold);">Program Kerja Sama</div>
+        </div>
+        <div class="md:col-span-2">
+          <h3 class="font-display text-3xl md:text-4xl font-semibold mb-4">Pendidikan Agama Islam</h3>
+          <p class="text-lg leading-relaxed" style="color: var(--ink-soft);">
+            Pondok Pesantren Nurul Islam turut berperan dalam pengembangan pendidikan tinggi
+            melalui kerja sama program Strata 1 Pendidikan Agama Islam. Ini menjadi jembatan
+            bagi alumni yang ingin melanjutkan studi tanpa harus jauh dari pesantren.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- =============== FASILITAS =============== -->
+<main id="fasilitas" class="page">
+  <section class="pt-36 pb-16 hero-bg">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="section-label mb-6">Fasilitas</div>
+      <h1 class="heading-display text-5xl md:text-7xl mb-6">
+        Ruang-ruang yang <em>nyaman</em><br>
+        untuk tumbuh dan belajar.
+      </h1>
+      <p class="text-xl max-w-3xl" style="color: var(--ink-soft);">
+        Kami merancang setiap sudut pondok agar terasa seperti rumah — aman, bersih, dan penuh kehangatan.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-20">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <div class="warm-card rounded-2xl overflow-hidden">
+        <div class="aspect-video flex items-center justify-center text-6xl" style="background: linear-gradient(135deg, var(--emerald-light), var(--emerald));">🕌</div>
+        <div class="p-6">
+          <h3 class="font-display text-2xl font-semibold mb-2">Masjid Jami'</h3>
+          <p style="color: var(--ink-soft);">Berkapasitas 1.500 jamaah, pusat kegiatan ibadah dan kajian kitab.</p>
+        </div>
+      </div>
+
+      <div class="warm-card rounded-2xl overflow-hidden">
+        <div class="aspect-video flex items-center justify-center text-6xl" style="background: linear-gradient(135deg, var(--gold-soft), var(--clay));">🏠</div>
+        <div class="p-6">
+          <h3 class="font-display text-2xl font-semibold mb-2">Asrama Putra & Putri</h3>
+          <p style="color: var(--ink-soft);">Asrama terpisah, bersih dan nyaman, dengan pengawasan musyrif/musyrifah 24 jam.</p>
+        </div>
+      </div>
+
+      <div class="warm-card rounded-2xl overflow-hidden">
+        <div class="aspect-video flex items-center justify-center text-6xl" style="background: linear-gradient(135deg, var(--cream-deep), var(--gold-soft));">📚</div>
+        <div class="p-6">
+          <h3 class="font-display text-2xl font-semibold mb-2">Perpustakaan</h3>
+          <p style="color: var(--ink-soft);">Lebih dari 15.000 koleksi kitab klasik, buku modern, dan jurnal ilmiah.</p>
+        </div>
+      </div>
+
+      <div class="warm-card rounded-2xl overflow-hidden">
+        <div class="aspect-video flex items-center justify-center text-6xl" style="background: linear-gradient(135deg, var(--emerald), var(--emerald-deep));">🔬</div>
+        <div class="p-6">
+          <h3 class="font-display text-2xl font-semibold mb-2">Laboratorium</h3>
+          <p style="color: var(--ink-soft);">Lab IPA, Bahasa, dan Komputer lengkap untuk mendukung pembelajaran.</p>
+        </div>
+      </div>
+
+      <div class="warm-card rounded-2xl overflow-hidden">
+        <div class="aspect-video flex items-center justify-center text-6xl" style="background: linear-gradient(135deg, var(--clay), var(--gold));">🍽️</div>
+        <div class="p-6">
+          <h3 class="font-display text-2xl font-semibold mb-2">Dapur & Ruang Makan</h3>
+          <p style="color: var(--ink-soft);">Menu bergizi 3x sehari, dimasak oleh tim dapur terlatih dengan standar kebersihan.</p>
+        </div>
+      </div>
+
+      <div class="warm-card rounded-2xl overflow-hidden">
+        <div class="aspect-video flex items-center justify-center text-6xl" style="background: linear-gradient(135deg, var(--emerald-light), var(--gold-soft));">⚽</div>
+        <div class="p-6">
+          <h3 class="font-display text-2xl font-semibold mb-2">Sarana Olahraga</h3>
+          <p style="color: var(--ink-soft);">Lapangan sepak bola, futsal, bulutangkis, dan area bela diri.</p>
+        </div>
+      </div>
+
+      <div class="warm-card rounded-2xl overflow-hidden">
+        <div class="aspect-video flex items-center justify-center text-6xl" style="background: linear-gradient(135deg, var(--emerald-deep), var(--clay));">🏥</div>
+        <div class="p-6">
+          <h3 class="font-display text-2xl font-semibold mb-2">Poliklinik</h3>
+          <p style="color: var(--ink-soft);">Layanan kesehatan dengan dokter dan perawat, siap siaga untuk santri.</p>
+        </div>
+      </div>
+
+      <div class="warm-card rounded-2xl overflow-hidden">
+        <div class="aspect-video flex items-center justify-center text-6xl" style="background: linear-gradient(135deg, var(--gold), var(--emerald-light));">🌳</div>
+        <div class="p-6">
+          <h3 class="font-display text-2xl font-semibold mb-2">Taman & Kebun</h3>
+          <p style="color: var(--ink-soft);">Area hijau untuk muraja'ah, istirahat, dan praktik pertanian santri.</p>
+        </div>
+      </div>
+
+      <div class="warm-card rounded-2xl overflow-hidden">
+        <div class="aspect-video flex items-center justify-center text-6xl" style="background: linear-gradient(135deg, var(--emerald), var(--gold));">🏪</div>
+        <div class="p-6">
+          <h3 class="font-display text-2xl font-semibold mb-2">Koperasi Santri</h3>
+          <p style="color: var(--ink-soft);">Tempat santri belajar berwirausaha sekaligus memenuhi kebutuhan sehari-hari.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<!-- =============== PENDAFTARAN =============== -->
+<main id="pendaftaran" class="page">
+  <section class="pt-36 pb-16 hero-bg">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="section-label mb-6">Pendaftaran Santri Baru</div>
+      <h1 class="heading-display text-5xl md:text-7xl mb-6">
+        Selamat datang<br>di <em>keluarga</em> kami.
+      </h1>
+      <p class="text-xl max-w-3xl" style="color: var(--ink-soft);">
+        Tahun Ajaran 2026/2027 — Gelombang 1 dibuka hingga 30 Mei 2026.
+      </p>
+    </div>
+  </section>
+
+  <!-- Langkah pendaftaran -->
+  <section class="py-20" style="background: var(--cream-deep);">
+    <div class="max-w-6xl mx-auto px-6 lg:px-10">
+      <div class="text-center mb-16">
+        <div class="section-label mb-6" style="justify-content: center;">4 Langkah Mudah</div>
+        <h2 class="heading-display text-4xl md:text-5xl">Alur <em>pendaftaran</em>.</h2>
+      </div>
+      <div class="grid md:grid-cols-4 gap-6">
+        <div class="text-center">
+          <div class="w-20 h-20 mx-auto rounded-full flex items-center justify-center font-display text-3xl font-semibold mb-4" style="background: var(--emerald); color: var(--cream);">1</div>
+          <h3 class="font-semibold text-lg mb-2">Isi Formulir</h3>
+          <p class="text-sm" style="color: var(--ink-soft);">Lengkapi formulir online di bawah ini.</p>
+        </div>
+        <div class="text-center">
+          <div class="w-20 h-20 mx-auto rounded-full flex items-center justify-center font-display text-3xl font-semibold mb-4" style="background: var(--emerald); color: var(--cream);">2</div>
+          <h3 class="font-semibold text-lg mb-2">Tes Seleksi</h3>
+          <p class="text-sm" style="color: var(--ink-soft);">Tes baca Al-Qur'an, tulis, dan wawancara.</p>
+        </div>
+        <div class="text-center">
+          <div class="w-20 h-20 mx-auto rounded-full flex items-center justify-center font-display text-3xl font-semibold mb-4" style="background: var(--emerald); color: var(--cream);">3</div>
+          <h3 class="font-semibold text-lg mb-2">Pengumuman</h3>
+          <p class="text-sm" style="color: var(--ink-soft);">Hasil diumumkan maksimal 7 hari setelah tes.</p>
+        </div>
+        <div class="text-center">
+          <div class="w-20 h-20 mx-auto rounded-full flex items-center justify-center font-display text-3xl font-semibold mb-4" style="background: var(--emerald); color: var(--cream);">4</div>
+          <h3 class="font-semibold text-lg mb-2">Daftar Ulang</h3>
+          <p class="text-sm" style="color: var(--ink-soft);">Lunasi biaya daftar ulang & siap mondok.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Form Pendaftaran -->
+  <section class="py-20">
+    <div class="max-w-4xl mx-auto px-6 lg:px-10">
+      <div class="warm-card rounded-3xl p-8 md:p-12">
+        <h2 class="heading-display text-3xl md:text-4xl mb-2">Formulir Pendaftaran</h2>
+        <p class="mb-8" style="color: var(--ink-soft);">Lengkapi data di bawah ini. Tim kami akan menghubungi Anda dalam 1x24 jam.</p>
+
+        <form onsubmit="event.preventDefault(); document.getElementById('successMsg').classList.remove('hidden'); this.reset();" class="space-y-6">
+          <div class="grid md:grid-cols-2 gap-6">
+            <div>
+              <label class="form-label">Nama Lengkap Calon Santri *</label>
+              <input type="text" class="form-input" required placeholder="Contoh: Ahmad Zidan Maulana">
+            </div>
+            <div>
+              <label class="form-label">Jenis Kelamin *</label>
+              <select class="form-input" required>
+                <option value="">Pilih...</option>
+                <option>Laki-laki</option>
+                <option>Perempuan</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label">Tempat Lahir *</label>
+              <input type="text" class="form-input" required placeholder="Kota kelahiran">
+            </div>
+            <div>
+              <label class="form-label">Tanggal Lahir *</label>
+              <input type="date" class="form-input" required>
+            </div>
+            <div>
+              <label class="form-label">Jenjang Pendaftaran *</label>
+              <select class="form-input" required>
+                <option value="">Pilih...</option>
+                <option>RA (Raudhatul Athfal)</option>
+                <option>MI (Madrasah Ibtidaiyah)</option>
+                <option>MTs (Madrasah Tsanawiyah)</option>
+                <option>MA (Madrasah Aliyah)</option>
+                <option>S1 Pendidikan Agama Islam</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label">Asal Sekolah</label>
+              <input type="text" class="form-input" placeholder="Nama sekolah sebelumnya">
+            </div>
+            <div>
+              <label class="form-label">Nama Orang Tua / Wali *</label>
+              <input type="text" class="form-input" required>
+            </div>
+            <div>
+              <label class="form-label">No. HP / WhatsApp *</label>
+              <input type="tel" class="form-input" required placeholder="08xxxxxxxxxx">
+            </div>
+            <div class="md:col-span-2">
+              <label class="form-label">Email *</label>
+              <input type="email" class="form-input" required placeholder="nama@email.com">
+            </div>
+            <div class="md:col-span-2">
+              <label class="form-label">Alamat Lengkap *</label>
+              <textarea class="form-input" rows="3" required placeholder="Jalan, kelurahan, kecamatan, kota, provinsi"></textarea>
+            </div>
+            <div class="md:col-span-2">
+              <label class="form-label">Pesan / Pertanyaan Tambahan</label>
+              <textarea class="form-input" rows="3" placeholder="Sampaikan jika ada hal yang ingin ditanyakan..."></textarea>
+            </div>
+          </div>
+
+          <div id="successMsg" class="hidden p-5 rounded-xl" style="background: var(--emerald); color: var(--cream);">
+            ✓ Terima kasih! Pendaftaran Anda telah kami terima. Tim kami akan segera menghubungi Anda.
+          </div>
+
+          <button type="submit" class="btn-primary w-full md:w-auto justify-center">
+            Kirim Pendaftaran
+            <span>→</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- =============== BERITA =============== -->
+<main id="berita" class="page">
+  <section class="pt-36 pb-16 hero-bg">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="section-label mb-6">Berita & Kegiatan</div>
+      <h1 class="heading-display text-5xl md:text-7xl mb-6">
+        Kabar dari <em>rumah</em><br>
+        kami.
+      </h1>
+      <p class="text-xl max-w-3xl" style="color: var(--ink-soft);">
+        Ikuti keseharian, prestasi, dan momen-momen hangat dari keluarga besar Nurul Islam.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-20">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+
+      <!-- Featured -->
+      <article class="warm-card rounded-3xl overflow-hidden grid md:grid-cols-2 mb-12">
+        <div class="aspect-video md:aspect-auto flex items-center justify-center text-8xl" style="background: linear-gradient(135deg, var(--emerald), var(--emerald-deep));">🏆</div>
+        <div class="p-8 md:p-12 flex flex-col justify-center">
+          <div class="flex gap-3 items-center mb-4">
+            <span class="text-xs px-3 py-1 rounded-full" style="background: var(--cream-deep); color: var(--emerald);">Prestasi</span>
+            <span class="text-sm" style="color: var(--ink-soft);">12 April 2026</span>
+          </div>
+          <h2 class="heading-display text-3xl md:text-4xl mb-4">Santri Nurul Islam Juara 1 MTQ Tingkat Provinsi 2026</h2>
+          <p class="mb-6" style="color: var(--ink-soft);">
+            Alhamdulillah, Muhammad Hafiz (17) berhasil meraih juara pertama cabang Tahfidz 30 Juz
+            dalam MTQ Provinsi. Prestasi membanggakan ini buah dari kerja keras dan doa banyak pihak.
+          </p>
+          <a class="btn-secondary cursor-pointer self-start">Baca Selengkapnya →</a>
+        </div>
+      </article>
+
+      <!-- Grid berita -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <article class="warm-card rounded-2xl overflow-hidden">
+          <div class="aspect-video flex items-center justify-center text-5xl" style="background: linear-gradient(135deg, var(--gold-soft), var(--gold));">🎓</div>
+          <div class="p-6">
+            <div class="flex gap-3 items-center mb-3">
+              <span class="text-xs px-3 py-1 rounded-full" style="background: var(--cream-deep); color: var(--emerald);">Wisuda</span>
+              <span class="text-sm" style="color: var(--ink-soft);">8 April 2026</span>
+            </div>
+            <h3 class="font-display text-xl font-semibold mb-2">Wisuda Akbar 150 Santri Hafidz 30 Juz</h3>
+            <p class="text-sm" style="color: var(--ink-soft);">Momen haru mengantar para penghafal Al-Qur'an melanjutkan perjalanan dakwahnya...</p>
+          </div>
+        </article>
+
+        <article class="warm-card rounded-2xl overflow-hidden">
+          <div class="aspect-video flex items-center justify-center text-5xl" style="background: linear-gradient(135deg, var(--emerald-light), var(--emerald));">🌙</div>
+          <div class="p-6">
+            <div class="flex gap-3 items-center mb-3">
+              <span class="text-xs px-3 py-1 rounded-full" style="background: var(--cream-deep); color: var(--emerald);">Kegiatan</span>
+              <span class="text-sm" style="color: var(--ink-soft);">1 April 2026</span>
+            </div>
+            <h3 class="font-display text-xl font-semibold mb-2">Pesantren Ramadhan 1447 H: Khataman Bersama</h3>
+            <p class="text-sm" style="color: var(--ink-soft);">Kegiatan rutin tadarus dan khataman Al-Qur'an setiap malam Ramadhan...</p>
+          </div>
+        </article>
+
+        <article class="warm-card rounded-2xl overflow-hidden">
+          <div class="aspect-video flex items-center justify-center text-5xl" style="background: linear-gradient(135deg, var(--clay), var(--gold));">🏫</div>
+          <div class="p-6">
+            <div class="flex gap-3 items-center mb-3">
+              <span class="text-xs px-3 py-1 rounded-full" style="background: var(--cream-deep); color: var(--emerald);">Pengumuman</span>
+              <span class="text-sm" style="color: var(--ink-soft);">25 Maret 2026</span>
+            </div>
+            <h3 class="font-display text-xl font-semibold mb-2">Pembukaan Asrama Tahfidz Putri Baru</h3>
+            <p class="text-sm" style="color: var(--ink-soft);">Kapasitas 200 santriwati, dilengkapi fasilitas modern untuk mendukung hafalan...</p>
+          </div>
+        </article>
+
+        <article class="warm-card rounded-2xl overflow-hidden">
+          <div class="aspect-video flex items-center justify-center text-5xl" style="background: linear-gradient(135deg, var(--emerald-deep), var(--clay));">🌍</div>
+          <div class="p-6">
+            <div class="flex gap-3 items-center mb-3">
+              <span class="text-xs px-3 py-1 rounded-full" style="background: var(--cream-deep); color: var(--emerald);">Alumni</span>
+              <span class="text-sm" style="color: var(--ink-soft);">20 Maret 2026</span>
+            </div>
+            <h3 class="font-display text-xl font-semibold mb-2">3 Alumni Diterima di Universitas Al-Azhar Mesir</h3>
+            <p class="text-sm" style="color: var(--ink-soft);">Alhamdulillah, tiga alumni angkatan 2024 berhasil melanjutkan studi ke Kairo...</p>
+          </div>
+        </article>
+
+        <article class="warm-card rounded-2xl overflow-hidden">
+          <div class="aspect-video flex items-center justify-center text-5xl" style="background: linear-gradient(135deg, var(--gold), var(--emerald-light));">📖</div>
+          <div class="p-6">
+            <div class="flex gap-3 items-center mb-3">
+              <span class="text-xs px-3 py-1 rounded-full" style="background: var(--cream-deep); color: var(--emerald);">Kajian</span>
+              <span class="text-sm" style="color: var(--ink-soft);">15 Maret 2026</span>
+            </div>
+            <h3 class="font-display text-xl font-semibold mb-2">Kajian Rutin Kitab Kuning Setiap Pekan</h3>
+            <p class="text-sm" style="color: var(--ink-soft);">Pengajian kitab kuning rutin yang terbuka bagi santri dan masyarakat sekitar pesantren...</p>
+          </div>
+        </article>
+
+        <article class="warm-card rounded-2xl overflow-hidden">
+          <div class="aspect-video flex items-center justify-center text-5xl" style="background: linear-gradient(135deg, var(--emerald), var(--gold-soft));">❤️</div>
+          <div class="p-6">
+            <div class="flex gap-3 items-center mb-3">
+              <span class="text-xs px-3 py-1 rounded-full" style="background: var(--cream-deep); color: var(--emerald);">Sosial</span>
+              <span class="text-sm" style="color: var(--ink-soft);">10 Maret 2026</span>
+            </div>
+            <h3 class="font-display text-xl font-semibold mb-2">Bakti Sosial Santri ke Desa Binaan</h3>
+            <p class="text-sm" style="color: var(--ink-soft);">Santri turun langsung membantu pembangunan musholla dan mengajar TPQ desa...</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="text-center mt-12">
+        <a class="btn-secondary cursor-pointer">Lihat Semua Berita →</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- =============== KONTAK =============== -->
+<main id="kontak" class="page">
+  <section class="pt-36 pb-16 hero-bg">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+      <div class="section-label mb-6">Kontak & Lokasi</div>
+      <h1 class="heading-display text-5xl md:text-7xl mb-6">
+        Mari <em>berkenalan</em>.<br>
+        Pintu kami selalu terbuka.
+      </h1>
+      <p class="text-xl max-w-3xl" style="color: var(--ink-soft);">
+        Kami senang menjawab setiap pertanyaan Anda. Silakan hubungi atau kunjungi langsung.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-20">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-2 gap-10">
+
+      <div class="space-y-6">
+        <div class="warm-card rounded-2xl p-8 flex gap-5">
+          <div class="w-14 h-14 rounded-xl flex items-center justify-center text-2xl flex-shrink-0" style="background: var(--cream-deep);">📍</div>
+          <div>
+            <h3 class="font-display text-xl font-semibold mb-2">Alamat</h3>
+            <p style="color: var(--ink-soft);">
+              Jln. Palembang–Jambi Km. 203<br>
+              Kelurahan Bayung Lencir<br>
+              Kecamatan Bayung Lencir<br>
+              Kab. Musi Banyuasin, Sumatera Selatan<br>
+              Kode Pos 30756
+            </p>
+          </div>
+        </div>
+
+        <div class="warm-card rounded-2xl p-8 flex gap-5">
+          <div class="w-14 h-14 rounded-xl flex items-center justify-center text-2xl flex-shrink-0" style="background: var(--cream-deep);">📞</div>
+          <div>
+            <h3 class="font-display text-xl font-semibold mb-2">Telepon & WhatsApp</h3>
+            <p style="color: var(--ink-soft);">
+              <a href="https://wa.me/6281310200063" style="color: var(--emerald); text-decoration: none;">+62 813-1020-0063</a><br>
+              <span class="text-sm">(Informasi & Pendaftaran)</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="warm-card rounded-2xl p-8 flex gap-5">
+          <div class="w-14 h-14 rounded-xl flex items-center justify-center text-2xl flex-shrink-0" style="background: var(--cream-deep);">✉️</div>
+          <div>
+            <h3 class="font-display text-xl font-semibold mb-2">Email</h3>
+            <p style="color: var(--ink-soft);">
+              <a href="mailto:ppnurisbaylen@gmail.com" style="color: var(--emerald); text-decoration: none;">ppnurisbaylen@gmail.com</a>
+            </p>
+          </div>
+        </div>
+
+        <div class="warm-card rounded-2xl p-8 flex gap-5">
+          <div class="w-14 h-14 rounded-xl flex items-center justify-center text-2xl flex-shrink-0" style="background: var(--cream-deep);">🕒</div>
+          <div>
+            <h3 class="font-display text-xl font-semibold mb-2">Jam Pelayanan</h3>
+            <p style="color: var(--ink-soft);">
+              Senin – Jumat: 07.30 – 16.00 WIB<br>
+              Sabtu: 07.30 – 12.00 WIB<br>
+              Minggu & Hari Libur: Tutup
+            </p>
+          </div>
+        </div>
+
+        <div class="flex gap-3 pt-4">
+          <a href="#" class="w-12 h-12 rounded-full flex items-center justify-center text-xl transition-transform hover:-translate-y-1" style="background: var(--emerald); color: var(--cream);">f</a>
+          <a href="#" class="w-12 h-12 rounded-full flex items-center justify-center text-xl transition-transform hover:-translate-y-1" style="background: var(--emerald); color: var(--cream);">📷</a>
+          <a href="#" class="w-12 h-12 rounded-full flex items-center justify-center text-xl transition-transform hover:-translate-y-1" style="background: var(--emerald); color: var(--cream);">▶</a>
+          <a href="#" class="w-12 h-12 rounded-full flex items-center justify-center text-xl transition-transform hover:-translate-y-1" style="background: var(--emerald); color: var(--cream);">♪</a>
+        </div>
+      </div>
+
+      <!-- Peta ilustratif & FAQ -->
+      <div>
+        <div class="warm-card rounded-3xl overflow-hidden mb-6">
+          <div class="aspect-video relative" style="background: linear-gradient(135deg, var(--emerald-light) 0%, var(--emerald) 50%, var(--emerald-deep) 100%);">
+            <svg viewBox="0 0 400 250" class="w-full h-full absolute inset-0">
+              <!-- Grid jalan -->
+              <g stroke="#FBF6EC" stroke-width="1" opacity="0.3">
+                <line x1="0" y1="80" x2="400" y2="80"/>
+                <line x1="0" y1="170" x2="400" y2="170"/>
+                <line x1="120" y1="0" x2="120" y2="250"/>
+                <line x1="280" y1="0" x2="280" y2="250"/>
+              </g>
+              <!-- Jalan utama -->
+              <line x1="0" y1="125" x2="400" y2="125" stroke="#FBF6EC" stroke-width="4" opacity="0.7"/>
+              <line x1="0" y1="125" x2="400" y2="125" stroke="#C9A25E" stroke-width="1" stroke-dasharray="8,8"/>
+
+              <!-- Pohon-pohon -->
+              <g fill="#8FB09C" opacity="0.7">
+                <circle cx="40" cy="40" r="8"/>
+                <circle cx="350" cy="60" r="10"/>
+                <circle cx="60" cy="210" r="9"/>
+                <circle cx="330" cy="200" r="7"/>
+              </g>
+
+              <!-- Lokasi pondok -->
+              <g transform="translate(200, 125)">
+                <circle r="30" fill="#FBF6EC" opacity="0.3"/>
+                <circle r="20" fill="#FBF6EC" opacity="0.5"/>
+                <circle r="10" fill="#C9A25E"/>
+                <text y="-40" text-anchor="middle" fill="#FBF6EC" font-family="Fraunces" font-style="italic" font-size="14">Kami di sini</text>
+                <path d="M 0 -25 L -5 -15 L 5 -15 Z" fill="#C9A25E"/>
+              </g>
+            </svg>
+          </div>
+          <div class="p-6">
+            <p class="text-sm mb-3" style="color: var(--ink-soft);">Untuk kunjungan, mohon konfirmasi melalui WhatsApp terlebih dahulu.</p>
+            <a href="https://www.google.com/maps/search/?api=1&query=Pondok+Pesantren+Nurul+Islam+Bayung+Lencir" target="_blank" rel="noopener" class="btn-secondary cursor-pointer text-sm !py-2 !px-5">Buka di Google Maps →</a>
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div class="warm-card rounded-3xl p-8">
+          <h3 class="font-display text-2xl font-semibold mb-6">Pertanyaan Umum</h3>
+
+          <div class="acc-item">
+            <button class="acc-btn" onclick="this.parentElement.classList.toggle('open')">
+              <span class="font-semibold text-left">Berapa biaya mondok per bulan?</span>
+              <span class="acc-icon">+</span>
+            </button>
+            <div class="acc-content">
+              <p style="color: var(--ink-soft);">Biaya bulanan terjangkau dan bervariasi sesuai program. Kami sediakan rincian lengkap saat Anda mendaftar, termasuk info beasiswa untuk santri berprestasi dan kurang mampu.</p>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-btn" onclick="this.parentElement.classList.toggle('open')">
+              <span class="font-semibold text-left">Apakah santri bisa pulang setiap bulan?</span>
+              <span class="acc-icon">+</span>
+            </button>
+            <div class="acc-content">
+              <p style="color: var(--ink-soft);">Ya, santri memiliki jadwal pulang rutin setiap bulan (kecuali periode ujian) dan libur semester. Orang tua juga boleh berkunjung di hari Minggu.</p>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-btn" onclick="this.parentElement.classList.toggle('open')">
+              <span class="font-semibold text-left">Apakah menerima santri dari luar daerah?</span>
+              <span class="acc-icon">+</span>
+            </button>
+            <div class="acc-content">
+              <p style="color: var(--ink-soft);">Tentu saja. Kami menerima santri dari seluruh Indonesia dan beberapa negara tetangga. Asrama kami terbuka untuk semua yang ingin belajar.</p>
+            </div>
+          </div>
+
+          <div class="acc-item">
+            <button class="acc-btn" onclick="this.parentElement.classList.toggle('open')">
+              <span class="font-semibold text-left">Apakah ada program beasiswa?</span>
+              <span class="acc-icon">+</span>
+            </button>
+            <div class="acc-content">
+              <p style="color: var(--ink-soft);">Ya, tersedia beasiswa prestasi (akademik & tahfidz) dan beasiswa dhuafa untuk santri dari keluarga kurang mampu. Silakan tanyakan detailnya kepada panitia pendaftaran.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- =============== FOOTER =============== -->
+<footer class="pt-20 pb-10" style="background: var(--emerald-deep); color: var(--cream);">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="grid md:grid-cols-4 gap-10 mb-12">
+      <div class="md:col-span-2">
+        <div class="flex items-center gap-4 mb-5">
+          <img src="logo-yanuris.jpg" alt="Logo YANURIS" class="w-16 h-16 object-contain rounded-lg bg-white p-1">
+          <div>
+            <div class="font-display text-xl font-semibold">Pondok Pesantren</div>
+            <div class="font-display text-2xl italic" style="color: var(--gold-soft);">Nurul Islam</div>
+            <div class="text-xs tracking-wider mt-1 opacity-70">YAYASAN NURUL ISLAM BAYUNG LENCIR</div>
+          </div>
+        </div>
+        <p class="max-w-md opacity-80 leading-relaxed mb-6">
+          Rumah bagi ilmu, iman, dan akhlak. Menemani generasi Qur'ani tumbuh dengan kehangatan keluarga di Bayung Lencir sejak tahun 2001.
+        </p>
+        <div class="font-arab text-2xl" style="color: var(--gold-soft);">بسم الله الرحمن الرحيم</div>
+      </div>
+
+      <div>
+        <h4 class="font-display text-lg font-semibold mb-4" style="color: var(--gold-soft);">Jelajahi</h4>
+        <ul class="space-y-2 opacity-80">
+          <li><a class="hover:opacity-100 cursor-pointer" onclick="showPage('profil')">Profil & Sejarah</a></li>
+          <li><a class="hover:opacity-100 cursor-pointer" onclick="showPage('program')">Program Pendidikan</a></li>
+          <li><a class="hover:opacity-100 cursor-pointer" onclick="showPage('fasilitas')">Fasilitas</a></li>
+          <li><a class="hover:opacity-100 cursor-pointer" onclick="showPage('berita')">Berita & Kegiatan</a></li>
+          <li><a class="hover:opacity-100 cursor-pointer" onclick="showPage('pendaftaran')">Pendaftaran</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-display text-lg font-semibold mb-4" style="color: var(--gold-soft);">Hubungi</h4>
+        <ul class="space-y-2 opacity-80 text-sm">
+          <li>Jln. Palembang–Jambi Km. 203</li>
+          <li>Bayung Lencir, Musi Banyuasin</li>
+          <li>Sumatera Selatan 30756</li>
+          <li>+62 813-1020-0063</li>
+          <li>ppnurisbaylen@gmail.com</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ornament-line mb-6"></div>
+
+    <div class="flex flex-wrap justify-between items-center gap-4 text-sm opacity-70">
+      <div>© 2026 Pondok Pesantren Nurul Islam. Seluruh hak dilindungi.</div>
+      <div class="font-display italic">"Khairunnaas anfa'uhum linnaas"</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    const target = document.getElementById(id);
+    if (target) {
+      target.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+</script>
+
+</body>
+</html>
